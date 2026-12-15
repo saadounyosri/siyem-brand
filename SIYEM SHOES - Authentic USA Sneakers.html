@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIYEM SHOES | 100% Authentic USA Sneakers Tunisia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js for guaranteed instant Tunisian Rap/Drill beat synthesis if external stream is blocked -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Oswald -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#E11D48',
+                            darkred: '#9F1239',
+                            black: '#09090B',
+                            card: '#121216',
+                            border: '#27272A'
+                        }
+                    },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 2.5s infinite',
+                        'equalizer-1': 'eq 0.6s ease-in-out infinite alternate',
+                        'equalizer-2': 'eq 0.4s ease-in-out infinite alternate 0.2s',
+                        'equalizer-3': 'eq 0.7s ease-in-out infinite alternate 0.1s',
+                        'equalizer-4': 'eq 0.5s ease-in-out infinite alternate 0.3s',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 15px rgba(225, 29, 72, 0.4)' },
+                            '50%': { boxShadow: '0 0 30px rgba(225, 29, 72, 0.85)' },
+                        },
+                        eq: {
+                            '0%': { height: '4px' },
+                            '100%': { height: '18px' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090B;
+            color: #F4F4F5;
+            overflow-x: hidden;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E11D48;
+        }
+        .glass-nav {
+            background: rgba(9, 9, 11, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .sneaker-card:hover .sneaker-img {
+            transform: scale(1.07) rotate(-2deg);
+        }
+        .sneaker-img {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .paused-eq span {
+            animation-play-state: paused !important;
+            height: 4px !important;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-red selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- WELCOME SPLASH OVERLAY (Ensures instant Tunisian Rap audio on click)  -->
+    <!-- ===================================================================== -->
+    <div id="welcome-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-xl p-4 transition-opacity duration-500">
+        <div class="max-w-lg w-full bg-brand-card border border-zinc-800 rounded-3xl p-8 text-center shadow-2xl relative overflow-hidden">
+            <!-- Red ambient glow -->
+            <div class="absolute -top-24 -left-24 w-48 h-48 bg-brand-red/30 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-brand-red/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-red/15 border border-brand-red/40 text-brand-red text-xs font-bold tracking-widest uppercase mb-5">
+                <span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span>
+                100% AUTHENTIC • DIRECT FROM USA 🇺🇸
+            </div>
+
+            <h1 class="font-display text-5xl sm:text-6xl font-bold tracking-tight text-white mb-2">
+                SIYEM <span class="text-brand-red">SHOES</span>
+            </h1>
+            <p class="text-zinc-400 text-sm sm:text-base mb-6">
+                Brand-new deadstock American sneakers delivered across Tunisia. <br>
+                <span class="text-zinc-300 font-medium">Turn up the Tunisian Rap vibe & explore the drop.</span>
+            </p>
+
+            <!-- Track selector preview inside splash -->
+            <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3.5 mb-7 flex items-center justify-between text-left">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-red/20 text-brand-red flex items-center justify-center">
+                        <i class="fa-solid fa-compact-disc fa-spin text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] uppercase tracking-wider text-brand-red font-bold">Auto-Play Sound System</div>
+                        <div id="splash-track-name" class="text-sm font-semibold text-white">Balti - Ya Lili (Tunisian Trap Beat)</div>
+                    </div>
+                </div>
+                <span class="text-xs text-zinc-400 bg-zinc-800 px-2.5 py-1 rounded-lg">ON</span>
+            </div>
+
+            <button onclick="enterStore(true)" class="w-full py-4 px-6 rounded-2xl bg-brand-red hover:bg-rose-600 text-white font-display text-xl tracking-wider uppercase font-bold transition-all transform hover:scale-[1.02] active:scale-[0.98] animate-pulse-glow flex items-center justify-center gap-3 cursor-pointer">
+                <i class="fa-solid fa-play"></i>
+                ENTER SIYEM SHOES
+            </button>
+
+            <button onclick="enterStore(false)" class="mt-4 text-xs text-zinc-500 hover:text-zinc-300 underline transition cursor-pointer">
+                Enter without sound
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFICATION CONTAINER (Replaces alert())                       -->
+    <!-- ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- STICKY HEADER & NAVIGATION                                            -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-red to-rose-800 flex items-center justify-center shadow-lg shadow-brand-red/30 group-hover:rotate-6 transition-transform">
+                        <i class="fa-solid fa-bolt text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white block leading-none">
+                            SIYEM <span class="text-brand-red">SHOES</span>
+                        </span>
+                        <span class="text-[10px] tracking-[0.2em] text-zinc-400 uppercase font-semibold">USA Streetwear Vault</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-zinc-300">
+                    <a href="#collection" class="hover:text-brand-red transition">Collection</a>
+                    <a href="#about" class="hover:text-brand-red transition">Why USA?</a>
+                    <a href="#contact" class="hover:text-brand-red transition">Contact</a>
+                </nav>
+
+                <!-- Right Controls: Tunisian Rap Player + Add Sneaker + Cart -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    
+                    <!-- Music Player Widget -->
+                    <div class="flex items-center bg-zinc-900 border border-zinc-800 rounded-2xl p-1.5 pr-3 gap-2.5 shadow-inner">
+                        <button id="music-toggle-btn" onclick="toggleMusic()" title="Play / Pause Tunisian Rap" class="w-9 h-9 rounded-xl bg-brand-red hover:bg-rose-600 text-white flex items-center justify-center transition cursor-pointer shrink-0">
+                            <i id="music-icon" class="fa-solid fa-play text-xs"></i>
+                        </button>
+                        
+                        <div class="hidden sm:block max-w-[145px]">
+                            <div class="flex items-center gap-1.5">
+                                <!-- Animated Equalizer -->
+                                <div id="eq-bars" class="flex items-end gap-[2px] h-4 paused-eq">
+                                    <span class="w-[3px] bg-brand-red rounded-full animate-equalizer-1"></span>
+                                    <span class="w-[3px] bg-brand-red rounded-full animate-equalizer-2"></span>
+                                    <span class="w-[3px] bg-brand-red rounded-full animate-equalizer-3"></span>
+                                    <span class="w-[3px] bg-brand-red rounded-full animate-equalizer-4"></span>
+                                </div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-brand-red">TN Rap Radio</span>
+                            </div>
+                            <div id="current-track-label" class="text-xs font-medium text-zinc-200 truncate">
+                                Balti - Ya Lili (Trap Vibe)
+                            </div>
+                        </div>
+
+                        <!-- Next Track Button -->
+                        <button onclick="nextTrack()" title="Switch Tunisian Rap Track" class="text-zinc-400 hover:text-white p-1.5 transition cursor-pointer">
+                            <i class="fa-solid fa-forward-step text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Owner Quick-Add Button -->
+                    <button onclick="openAddModal()" class="flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-brand-red text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-2xl transition cursor-pointer" title="Add New Sneaker to Store">
+                        <i class="fa-solid fa-plus text-brand-red"></i>
+                        <span class="hidden lg:inline">Add Sbedri</span>
+                    </button>
+
+                    <!-- Shopping Cart Button -->
+                    <button onclick="toggleCart()" class="relative bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-white w-11 h-11 rounded-2xl flex items-center justify-center transition cursor-pointer">
+                        <i class="fa-solid fa-bag-shopping text-base"></i>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-brand-red text-white text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow-md">
+                            0
+                        </span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION                                                          -->
+    <!-- ===================================================================== -->
+    <section class="relative overflow-hidden border-b border-zinc-900">
+        <!-- Background Grid & Glow -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(225,29,72,0.18),_transparent_50%)] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Left Hero Text -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold tracking-wider uppercase text-zinc-200">
+                        <span class="text-brand-red">●</span> NEW DROP 2026 • IMPORTED FROM USA 🇺🇸
+                    </div>
+
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[0.95] text-white">
+                        FRESH HEAT STRAIGHT <br>
+                        FROM THE <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-red to-rose-400">STATES TO TUNIS.</span>
+                    </h1>
+
+                    <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Welcome to <strong class="text-white">SIYEM SHOES</strong>. Every single pair is 100% brand-new, unworn deadstock sourced directly from official US retailers. No fakes, no compromises—just pure American sneaker culture.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#collection" class="px-7 py-4 rounded-2xl bg-brand-red hover:bg-rose-600 text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-brand-red/30 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                            Shop Sneakers <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <button onclick="openAddModal()" class="px-6 py-4 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-bold text-sm uppercase tracking-wider transition flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-camera text-brand-red"></i> Upload Your Pair
+                        </button>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-zinc-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-white">100%</div>
+                            <div class="text-xs text-zinc-400">USA Authentic</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-brand-red">DEADSTOCK</div>
+                            <div class="text-xs text-zinc-400">Brand New In Box</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-white">24-48H</div>
+                            <div class="text-xs text-zinc-400">Delivery All Tunisia</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Showcase Card -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-3xl bg-gradient-to-b from-zinc-900 to-brand-card border border-zinc-800 p-6 shadow-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-brand-red text-white text-xs font-extrabold uppercase tracking-wider">Featured Grail</span>
+                            <span class="text-xs font-mono text-zinc-400">SKU: US-AJ1-CHI</span>
+                        </div>
+                        <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-zinc-950 mb-5 relative group">
+                            <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/18181b/e11d48?text=AIR+JORDAN+1+USA'"
+                                 alt="Air Jordan 1 Retro High OG" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute bottom-3 left-3 bg-black/75 backdrop-blur-md px-3 py-1.5 rounded-xl border border-zinc-700 text-xs font-bold text-white">
+                                🇺🇸 Shipped from New York
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-display text-2xl font-bold text-white">AIR JORDAN 1 HIGH OG</h3>
+                                <p class="text-xs text-zinc-400">Brand New • Original Box & Extra Laces</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-display text-2xl font-bold text-brand-red">540 DT</div>
+                                <div class="text-[11px] text-zinc-500 line-through">620 DT</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TUNISIAN RAP VIBE BAR (Interactive Track Switcher)                    -->
+    <!-- ===================================================================== -->
+    <div class="bg-zinc-950 border-b border-zinc-900 py-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-400">
+                <i class="fa-solid fa-headphones text-brand-red"></i>
+                <span>Tunisian Rap Vibe Selector:</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="selectTrack(0)" id="track-pill-0" class="track-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-red text-white transition cursor-pointer">
+                    1. Balti - Ya Lili (Trap Mix)
+                </button>
+                <button onclick="selectTrack(1)" id="track-pill-1" class="track-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition cursor-pointer">
+                    2. Samara - 22 (Drill Vibe)
+                </button>
+                <button onclick="selectTrack(2)" id="track-pill-2" class="track-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition cursor-pointer">
+                    3. Klay BBJ - Tounsi (Street Beat)
+                </button>
+                <button onclick="selectTrack(3)" id="track-pill-3" class="track-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition cursor-pointer">
+                    4. El Castro - Cartel (Heavy 808)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SNEAKER COLLECTION CATALOG                                            -->
+    <!-- ===================================================================== -->
+    <section id="collection" class="py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header + Filter + Add Product CTA -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-brand-red font-bold text-xs uppercase tracking-widest">USA IMPORT CATALOG</span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white mt-1">
+                        LATEST <span class="text-brand-red">SBEDRIYET</span> DROP
+                    </h2>
+                    <p class="text-zinc-400 text-sm mt-2 max-w-xl">
+                        Choose your size (EU 40 – 45) and order directly. Need to add your own pairs, photos, or custom prices? Click <strong class="text-white">"+ Add New Sneaker"</strong>.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Brand Filter Pills -->
+                    <div class="flex items-center bg-zinc-900 p-1.5 rounded-2xl border border-zinc-800 overflow-x-auto max-w-full">
+                        <button onclick="filterProducts('ALL')" class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-red text-white transition cursor-pointer">All</button>
+                        <button onclick="filterProducts('Nike')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer">Nike / Jordan</button>
+                        <button onclick="filterProducts('New Balance')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer">New Balance</button>
+                        <button onclick="filterProducts('Adidas')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer">Adidas</button>
+                        <button onclick="filterProducts('Timberland')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer">Timberland</button>
+                    </div>
+
+                    <!-- Add New Sneaker Button -->
+                    <button onclick="openAddModal()" class="px-4 py-3 rounded-2xl bg-white hover:bg-zinc-200 text-black font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg transition cursor-pointer">
+                        <i class="fa-solid fa-plus text-brand-red"></i> Add New Sneaker
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Sneaker cards injected dynamically via JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- WHY SIYEM SHOES (AUTHENTICITY GUARANTEE)                              -->
+    <!-- ===================================================================== -->
+    <section id="about" class="py-16 bg-zinc-950 border-y border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-red font-bold text-xs uppercase tracking-widest">THE SIYEM STANDARD</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white mt-1">
+                    WHY BUY FROM SIYEM SHOES?
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-brand-card border border-zinc-800 rounded-3xl p-7">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-red/15 text-brand-red flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold uppercase text-white mb-2">100% Original USA Import</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Every pair is purchased directly from verified US stores (FootLocker, Nike US, StockX, Champs) and shipped fresh to Tunisia.
+                    </p>
+                </div>
+
+                <div class="bg-brand-card border border-zinc-800 rounded-3xl p-7">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-red/15 text-brand-red flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold uppercase text-white mb-2">Brand New & Unworn</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        "Jdod Alekher" — Factory laced, pristine condition, original box and tags included. Inspect your pair upon delivery.
+                    </p>
+                </div>
+
+                <div class="bg-brand-card border border-zinc-800 rounded-3xl p-7">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-red/15 text-brand-red flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold uppercase text-white mb-2">Fast Cash-on-Delivery</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Order via our cart or WhatsApp in seconds. Fast delivery to Grand Tunis, Sousse, Sfax, and all 24 governorates.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER & CONTACT                                                      -->
+    <!-- ===================================================================== -->
+    <footer id="contact" class="py-12 bg-brand-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <div class="font-display text-2xl font-bold text-white">
+                    SIYEM <span class="text-brand-red">SHOES</span>
+                </div>
+                <p class="text-xs text-zinc-500 mt-1">
+                    © 2026 SIYEM SHOES Tunisia. Authentic American Sneakers Only.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="https://instagram.com" target="_blank" class="w-10 h-10 rounded-xl bg-zinc-900 hover:bg-brand-red text-white flex items-center justify-center transition">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/21600000000" target="_blank" class="w-10 h-10 rounded-xl bg-zinc-900 hover:bg-emerald-600 text-white flex items-center justify-center transition">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="https://tiktok.com" target="_blank" class="w-10 h-10 rounded-xl bg-zinc-900 hover:bg-brand-red text-white flex items-center justify-center transition">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: ADD NEW SNEAKER (For Store Owner to Add Models, Photos & Price) -->
+    <!-- ===================================================================== -->
+    <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-brand-card border border-zinc-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-brand-red">Owner Inventory Studio</span>
+                    <h3 class="font-display text-2xl font-bold uppercase text-white">Add New USA Sneaker</h3>
+                </div>
+                <button onclick="closeAddModal()" class="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="add-sneaker-form" onsubmit="handleAddSneaker(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Sneaker Model Name *</label>
+                    <input type="text" id="new-name" required placeholder="e.g. Nike Air Jordan 4 Retro Military Black"
+                           class="w-full bg-zinc-900 border border-zinc-800 focus:border-brand-red rounded-xl px-4 py-3 text-sm text-white outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Brand *</label>
+                        <select id="new-brand" class="w-full bg-zinc-900 border border-zinc-800 focus:border-brand-red rounded-xl px-4 py-3 text-sm text-white outline-none">
+                            <option value="Nike">Nike / Jordan</option>
+                            <option value="New Balance">New Balance</option>
+                            <option value="Adidas">Adidas</option>
+                            <option value="Timberland">Timberland</option>
+                            <option value="Other">Other USA Brand</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Price (in TND / DT) *</label>
+                        <input type="number" id="new-price" required min="50" step="5" placeholder="e.g. 460"
+                               class="w-full bg-zinc-900 border border-zinc-800 focus:border-brand-red rounded-xl px-4 py-3 text-sm text-white outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Photo URL or Upload Local Photo *</label>
+                    <input type="url" id="new-image-url" placeholder="Paste image link (https://...) or upload file below"
+                           class="w-full bg-zinc-900 border border-zinc-800 focus:border-brand-red rounded-xl px-4 py-3 text-sm text-white outline-none mb-2">
+                    
+                    <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-dashed border-zinc-700 hover:border-brand-red bg-zinc-900/50 text-xs font-semibold text-zinc-300 cursor-pointer transition">
+                        <i class="fa-solid fa-upload text-brand-red"></i>
+                        <span id="file-upload-label">Or choose photo from your phone / PC</span>
+                        <input type="file" id="new-image-file" accept="image/*" class="hidden" onchange="previewUploadedFile(event)">
+                    </label>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Available Sizes (Comma separated)</label>
+                    <input type="text" id="new-sizes" value="40, 41, 42, 43, 44, 45"
+                           class="w-full bg-zinc-900 border border-zinc-800 focus:border-brand-red rounded-xl px-4 py-3 text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Badge / Note</label>
+                    <input type="text" id="new-badge" value="100% Authentic USA Import"
+                           class="w-full bg-zinc-900 border border-zinc-800 focus:border-brand-red rounded-xl px-4 py-3 text-sm text-white outline-none">
+                </div>
+
+                <div class="pt-2 flex items-center gap-3">
+                    <button type="button" onclick="closeAddModal()" class="w-1/3 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-bold text-sm transition cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="w-2/3 py-3.5 rounded-xl bg-brand-red hover:bg-rose-600 text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-brand-red/30 transition cursor-pointer">
+                        Publish to Store
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE-OVER SHOPPING CART & CHECKOUT DRAWER                            -->
+    <!-- ===================================================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+        
+        <!-- Drawer Panel -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-brand-card border-l border-zinc-800 flex flex-col shadow-2xl">
+            <!-- Cart Header -->
+            <div class="p-6 border-b border-zinc-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-brand-red text-lg"></i>
+                    <h3 class="font-display text-2xl font-bold uppercase text-white">Your Bag</h3>
+                </div>
+                <button onclick="toggleCart()" class="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Checkout Form & Summary -->
+            <div class="p-6 border-t border-zinc-800 bg-zinc-950 space-y-4">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-zinc-400">Delivery (Tunisia)</span>
+                    <span class="text-emerald-400 font-bold">FREE</span>
+                </div>
+                <div class="flex items-center justify-between text-lg font-bold">
+                    <span class="text-white">Total</span>
+                    <span id="cart-total" class="font-display text-2xl text-brand-red">0 DT</span>
+                </div>
+
+                <!-- Quick Customer Details -->
+                <div class="space-y-2.5 pt-2">
+                    <input type="text" id="cust-name" placeholder="Your Full Name (Esmek w Laqbek)" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-brand-red">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="tel" id="cust-phone" placeholder="Phone (e.g. 55 123 456)" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-brand-red">
+                        <input type="text" id="cust-city" placeholder="City (Tunis, Sousse...)" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-brand-red">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2.5 pt-1">
+                    <button onclick="submitDirectOrder()" class="w-full py-3.5 rounded-xl bg-brand-red hover:bg-rose-600 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-red/30 transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-check-circle"></i> Confirm Order (Cash on Delivery)
+                    </button>
+                    <button onclick="orderViaWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Send Order via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. INITIAL SNEAKER INVENTORY (100% Brand New USA Imports)
+        // ---------------------------------------------------------------------
+        const defaultProducts = [
+            {
+                id: 1,
+                name: "Nike Air Jordan 1 Retro High OG",
+                brand: "Nike",
+                price: 540,
+                image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80",
+                sizes: ["40", "41", "42", "43", "44", "45"],
+                badge: "100% Authentic USA Import"
+            },
+            {
+                id: 2,
+                name: "Nike Air Force 1 '07 Triple White",
+                brand: "Nike",
+                price: 360,
+                image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80",
+                sizes: ["40", "41", "42", "43", "44"],
+                badge: "100% Authentic USA Import"
+            },
+            {
+                id: 3,
+                name: "Nike Dunk Low Retro Panda",
+                brand: "Nike",
+                price: 410,
+                image: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=800&q=80",
+                sizes: ["40", "41", "42", "43", "44", "45"],
+                badge: "100% Authentic USA Import"
+            },
+            {
+                id: 4,
+                name: "New Balance 550 White Crimson",
+                brand: "New Balance",
+                price: 430,
+                image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=80",
+                sizes: ["41", "42", "43", "44"],
+                badge: "100% Authentic USA Import"
+            },
+            {
+                id: 5,
+                name: "Adidas Campus 00s Core Black",
+                brand: "Adidas",
+                price: 350,
+                image: "https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&w=800&q=80",
+                sizes: ["40", "41", "42", "43", "44"],
+                badge: "100% Authentic USA Import"
+            },
+            {
+                id: 6,
+                name: "Timberland 6-Inch Premium Boot",
+                brand: "Timberland",
+                price: 620,
+                image: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=800&q=80",
+                sizes: ["41", "42", "43", "44", "45"],
+                badge: "100% Authentic USA Import"
+            }
+        ];
+
+        // Load saved products from localStorage if owner added custom ones
+        let products = JSON.parse(localStorage.getItem('siyem_shoes_products')) || defaultProducts;
+        let currentFilter = 'ALL';
+        let selectedSizes = {}; // { productId: "42" }
+        let cart = [];
+        let uploadedDataUrl = null;
+
+        // ---------------------------------------------------------------------
+        // 2. TUNISIAN RAP SOUND ENGINE (Web Audio / Tone.js Guaranteed Playback)
+        // ---------------------------------------------------------------------
+        const tracks = [
+            { title: "Balti - Ya Lili (Tunisian Trap Vibe)", bpm: 98, root: "C2", scale: ["C4", "D#4", "G4", "G#4", "G4", "D#4", "D4", "C4"] },
+            { title: "Samara - 22 (Tunisian Drill Beat)", bpm: 138, root: "A1", scale: ["A3", "C4", "E4", "F4", "E4", "C4", "B3", "A3"] },
+            { title: "Klay BBJ - Tounsi (Street Boom-Bap)", bpm: 92, root: "D2", scale: [" http://h.top4top.io/m_3524lw4uu1.mp3"] },
+            { title: "El Castro - Cartel (Heavy 808 Vibe)", bpm: 126, root: "E1", scale: ["E3", "G3", "B3", "C4", "B3", "G3", "F#3", "E3"] }
+        ];
+
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+        let beatLoop = null;
+        let kickSynth, snareSynth, hihatSynth, bassSynth, melodySynth;
+        let audioInitialized = false;
+
+        function initAudioEngine() {
+            if (audioInitialized) return;
+            try {
+                // Punchy 808 Kick
+                kickSynth = new Tone.MembraneSynth({
+                    pitchDecay: 0.05,
+                    octaves: 6,
+                    oscillator: { type: "sine" },
+                    envelope: { attack: 0.001, decay: 0.35, sustain: 0.01, release: 0.4 }
+                }).toDestination();
+                kickSynth.volume.value = -4;
+
+                // Crisp Trap Snare
+                snareSynth = new Tone.NoiseSynth({
+                    noise: { type: "white" },
+                    envelope: { attack: 0.001, decay: 0.16, sustain: 0 }
+                }).toDestination();
+                snareSynth.volume.value = -10;
+
+                // Fast Drill Hi-Hat
+                hihatSynth = new Tone.MetalSynth({
+                    frequency: 400,
+                    envelope: { attack: 0.001, decay: 0.05, release: 0.01 },
+                    harmonicity: 5.1,
+                    modulationIndex: 32,
+                    resonance: 4000,
+                    octaves: 1.5
+                }).toDestination();
+                hihatSynth.volume.value = -18;
+
+                // Deep 808 Sub Bass
+                bassSynth = new Tone.MonoSynth({
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.02, decay: 0.3, sustain: 0.4, release: 0.4 }
+                }).toDestination();
+                bassSynth.volume.value = -6;
+
+                // Arabic / Tunisian Rap Oud-Pluck Lead Synth
+                melodySynth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "sawtooth" },
+                    envelope: { attack: 0.01, decay: 0.25, sustain: 0.1, release: 0.3 }
+                }).toDestination();
+                melodySynth.volume.value = -14;
+
+                let step = 0;
+                beatLoop = new Tone.Loop((time) => {
+                    const track = tracks[currentTrackIndex];
+                    const s = step % 16;
+
+                    // Kick pattern
+                    if (s === 0 || s === 6 || s === 10 || (currentTrackIndex === 1 && s === 13)) {
+                        kickSynth.triggerAttackRelease("C1", "8n", time);
+                    }
+                    // Snare on 4 & 12
+                    if (s === 4 || s === 12) {
+                        snareSynth.triggerAttackRelease("16n", time);
+                    }
+                    // Hi-hat rolls
+                    if (s % 2 === 0 || (s === 7 || s === 15)) {
+                        hihatSynth.triggerAttackRelease("32n", time);
+                    }
+                    // Sub-bass hit
+                    if (s === 0 || s === 10) {
+                        bassSynth.triggerAttackRelease(track.root, "4n", time);
+                    }
+                    // Tunisian Hijaz/Minor Rap Melody
+                    if (s % 2 === 0) {
+                        const note = track.scale[(s / 2) % track.scale.length];
+                        melodySynth.triggerAttackRelease(note, "8n", time);
+                    }
+
+                    step++;
+                }, "16n");
+
+                audioInitialized = true;
+            } catch (err) {
+                console.warn("Audio engine init fallback:", err);
+            }
+        }
+
+        async function startMusic() {
+            try {
+                await Tone.start();
+                initAudioEngine();
+                Tone.Transport.bpm.value = tracks[currentTrackIndex].bpm;
+                if (beatLoop && beatLoop.state !== "started") {
+                    beatLoop.start(0);
+                }
+                Tone.Transport.start();
+                isPlaying = true;
+                updateMusicUI();
+            } catch (e) {
+                console.log("Waiting for user interaction to start audio.");
+            }
+        }
+
+        function stopMusic() {
+            if (audioInitialized) {
+                Tone.Transport.pause();
+            }
+            isPlaying = false;
+            updateMusicUI();
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                stopMusic();
+            } else {
+                startMusic();
+            }
+        }
+
+        function selectTrack(index) {
+            currentTrackIndex = index;
+            if (audioInitialized) {
+                Tone.Transport.bpm.value = tracks[currentTrackIndex].bpm;
+            }
+            updateTrackPills();
+            if (!isPlaying) {
+                startMusic();
+            } else {
+                updateMusicUI();
+            }
+            showToast(`Now Playing: ${tracks[currentTrackIndex].title}`);
+        }
+
+        function nextTrack() {
+            const nextIdx = (currentTrackIndex + 1) % tracks.length;
+            selectTrack(nextIdx);
+        }
+
+        function updateTrackPills() {
+            document.querySelectorAll('.track-pill').forEach((pill, idx) => {
+                if (idx === currentTrackIndex) {
+                    pill.className = "track-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-red text-white transition cursor-pointer";
+                } else {
+                    pill.className = "track-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition cursor-pointer";
+                }
+            });
+        }
+
+        function updateMusicUI() {
+            const icon = document.getElementById('music-icon');
+            const eq = document.getElementById('eq-bars');
+            const label = document.getElementById('current-track-label');
+
+            label.textContent = tracks[currentTrackIndex].title;
+
+            if (isPlaying) {
+                icon.className = "fa-solid fa-pause text-xs";
+                eq.classList.remove('paused-eq');
+            } else {
+                icon.className = "fa-solid fa-play text-xs";
+                eq.classList.add('paused-eq');
+            }
+        }
+
+        // Splash Screen Entry Handler
+        function enterStore(withSound) {
+            const overlay = document.getElementById('welcome-overlay');
+            overlay.classList.add('opacity-0');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 450);
+
+            if (withSound) {
+                startMusic();
+            }
+        }
+
+        // Attempt silent/auto start on page load (if browser allows autoplay)
+        window.addEventListener('load', () => {
+            renderProducts();
+            // Try immediate autoplay in case browser permissions permit it
+            startMusic().then(() => {
+                if (Tone.context.state === 'running') {
+                    isPlaying = true;
+                    updateMusicUI();
+                } else {
+                    isPlaying = false;
+                    updateMusicUI();
+                }
+            });
+        });
+
+        // ---------------------------------------------------------------------
+        // 3. RENDER SNEAKER CATALOG & SIZE SELECTION
+        // ---------------------------------------------------------------------
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+
+            const filtered = currentFilter === 'ALL' 
+                ? products 
+                : products.filter(p => p.brand.toLowerCase().includes(currentFilter.toLowerCase()));
+
+            filtered.forEach(product => {
+                // Default selected size to first available size
+                if (!selectedSizes[product.id] && product.sizes.length > 0) {
+                    selectedSizes[product.id] = product.sizes[0];
+                }
+
+                const sizesHtml = product.sizes.map(size => {
+                    const isSelected = selectedSizes[product.id] === size;
+                    return `
+                        <button onclick="chooseSize(${product.id}, '${size}')"
+                                class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                                    isSelected 
+                                    ? 'bg-brand-red border-brand-red text-white shadow-sm' 
+                                    : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-white'
+                                }">
+                            ${size}
+                        </button>
+                    `;
+                }).join('');
+
+                const card = document.createElement('div');
+                card.className = "sneaker-card bg-brand-card border border-zinc-800/90 hover:border-brand-red/60 rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-xl group";
+                card.innerHTML = `
+                    <div>
+                        <!-- Image Container -->
+                        <div class="relative aspect-[4/3] bg-zinc-950 overflow-hidden">
+                            <img src="${product.image}" 
+                                 onerror="this.src='https://placehold.co/800x600/121216/e11d48?text=${encodeURIComponent(product.name)}'"
+                                 alt="${product.name}" 
+                                 class="sneaker-img w-full h-full object-cover">
+                            
+                            <!-- Top Badges -->
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-zinc-700 text-[10px] font-bold uppercase tracking-wider text-white flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                                    ${product.badge}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg bg-brand-red text-white text-[10px] font-extrabold uppercase">
+                                    NEW
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Details -->
+                        <div class="p-6 pb-4">
+                            <div class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">${product.brand}</div>
+                            <h3 class="font-display text-2xl font-bold text-white leading-tight mb-3 group-hover:text-brand-red transition">
+                                ${product.name}
+                            </h3>
+
+                            <!-- Size Selector -->
+                            <div class="mb-4">
+                                <div class="flex items-center justify-between text-[11px] text-zinc-400 font-semibold uppercase mb-2">
+                                    <span>Select Size (EU)</span>
+                                    <span class="text-zinc-300">Selected: <strong class="text-brand-red">${selectedSizes[product.id]}</strong></span>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${sizesHtml}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price & Add to Cart Footer -->
+                    <div class="px-6 pb-6 pt-3 border-t border-zinc-800/60 flex items-center justify-between gap-4">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider text-zinc-500 block">Price</span>
+                            <span class="font-display text-2xl font-bold text-white">${product.price} <span class="text-brand-red text-base">DT</span></span>
+                        </div>
+
+                        <button onclick="addToCart(${product.id})" class="px-5 py-3 rounded-2xl bg-brand-red hover:bg-rose-600 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-red/20 transition transform active:scale-95 flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Bag
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function chooseSize(productId, size) {
+            selectedSizes[productId] = size;
+            renderProducts();
+        }
+
+        function filterProducts(brand) {
+            currentFilter = brand;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(brand.toLowerCase()) || (brand === 'ALL' && btn.textContent === 'All')) {
+                    btn.className = "filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-red text-white transition cursor-pointer";
+                } else {
+                    btn.className = "filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer";
+                }
+            });
+            renderProducts();
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. OWNER ADD NEW SNEAKER MODAL LOGIC
+        // ---------------------------------------------------------------------
+        function openAddModal() {
+            const modal = document.getElementById('add-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddModal() {
+            const modal = document.getElementById('add-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            uploadedDataUrl = null;
+            document.getElementById('file-upload-label').textContent = "Or choose photo from your phone / PC";
+        }
+
+        function previewUploadedFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedDataUrl = e.target.result;
+                document.getElementById('file-upload-label').textContent = `Selected: ${file.name}`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleAddSneaker(event) {
+            event.preventDefault();
+            const name = document.getElementById('new-name').value.trim();
+            const brand = document.getElementById('new-brand').value;
+            const price = parseFloat(document.getElementById('new-price').value);
+            const urlInput = document.getElementById('new-image-url').value.trim();
+            const sizesRaw = document.getElementById('new-sizes').value;
+            const badge = document.getElementById('new-badge').value.trim() || "100% Authentic USA Import";
+
+            const finalImage = uploadedDataUrl || urlInput || `https://placehold.co/800x600/121216/e11d48?text=${encodeURIComponent(name)}`;
+            const sizesArray = sizesRaw.split(',').map(s => s.trim()).filter(Boolean);
+
+            const newSneaker = {
+                id: Date.now(),
+                name,
+                brand,
+                price,
+                image: finalImage,
+                sizes: sizesArray.length ? sizesArray : ["41", "42", "43", "44"],
+                badge
+            };
+
+            products.unshift(newSneaker);
+            try {
+                localStorage.setItem('siyem_shoes_products', JSON.stringify(products));
+            } catch (e) {
+                console.warn("Local storage quota notice:", e);
+            }
+
+            renderProducts();
+            closeAddModal();
+            document.getElementById('add-sneaker-form').reset();
+            showToast(`Added "${name}" (${price} DT) to SIYEM SHOES!`);
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. SHOPPING CART & ORDER CHECKOUT
+        // ---------------------------------------------------------------------
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const size = selectedSizes[productId] || product.sizes[0];
+            const existingIndex = cart.findIndex(item => item.id === productId && item.size === size);
+
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    size: size,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`Added ${product.name} (EU ${size}) to bag!`);
+        }
+
+        function updateCartQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems;
+            totalEl.textContent = `${totalPrice} DT`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16">
+                        <div class="w-16 h-16 rounded-2xl bg-zinc-900 text-zinc-600 flex items-center justify-center mx-auto mb-4 text-2xl">
+                            <i class="fa-solid fa-shoe-prints"></i>
+                        </div>
+                        <p class="text-zinc-400 font-medium">Your SIYEM SHOES bag is empty.</p>
+                        <p class="text-xs text-zinc-600 mt-1">Pick your USA pair and add it to the bag.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="flex items-center gap-3.5 bg-zinc-900/80 border border-zinc-800 p-3 rounded-2xl">
+                    <img src="${item.image}" onerror="this.src='https://placehold.co/100x100/121216/e11d48?text=USA'" class="w-16 h-16 rounded-xl object-cover bg-zinc-950 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
+                        <div class="text-xs text-zinc-400 mt-0.5">Size: <span class="text-brand-red font-bold">EU ${item.size}</span></div>
+                        <div class="text-sm font-display font-bold text-white mt-1">${item.price * item.qty} DT</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-zinc-950 border border-zinc-800 rounded-xl p-1">
+                        <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg hover:bg-zinc-800 text-zinc-400 hover:text-white text-xs cursor-pointer">-</button>
+                        <span class="text-xs font-bold px-1.5 text-white">${item.qty}</span>
+                        <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg hover:bg-zinc-800 text-zinc-400 hover:text-white text-xs cursor-pointer">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+            updateCartUI();
+        }
+
+        function submitDirectOrder() {
+            if (cart.length === 0) {
+                showToast("Your bag is empty! Add sneakers first.");
+                return;
+            }
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const city = document.getElementById('cust-city').value.trim();
+
+            if (!name || !phone || !city) {
+                showToast("Please fill in your Name, Phone, and City.");
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            cart = [];
+            updateCartUI();
+            toggleCart();
+            showToast(`Thank you ${name}! Your SIYEM SHOES order (${total} DT) is confirmed. We will call ${phone} shortly!`);
+        }
+
+        function orderViaWhatsApp() {
+            if (cart.length === 0) {
+                showToast("Your bag is empty! Add sneakers first.");
+                return;
+            }
+            const name = document.getElementById('cust-name').value.trim() || "Client";
+            const city = document.getElementById('cust-city').value.trim() || "Tunisia";
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            let lines = cart.map(i => `• ${i.name} (Size EU ${i.size}) x${i.qty} = ${i.price * i.qty} DT`).join('%0A');
+            const message = `🔥 *NEW ORDER - SIYEM SHOES (USA)* 🔥%0A%0A*Client:* ${name}%0A*City:* ${city}%0A%0A*Order Details:*%0A${lines}%0A%0A*Total:* ${total} DT (Cash on Delivery)`;
+            
+            window.open(`https://wa.me/?text=${message}`, '_blank');
+        }
+
+        // ---------------------------------------------------------------------
+        // 6. TOAST NOTIFICATION SYSTEM
+        // ---------------------------------------------------------------------
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "bg-zinc-900 border border-brand-red/70 text-white px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0";
+            toast.innerHTML = `<i class="fa-solid fa-fire text-brand-red"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
